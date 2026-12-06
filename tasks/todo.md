@@ -344,3 +344,15 @@ Menü «Änderungen» → Filter ausprobieren, Excel/CSV herunterladen.
 - Lokal per HTTP geprüft: Einsatz erfassen/löschen als Vereins-Admin und Haupt-Admin, Person im Admin
   ändern → Einträge mit richtigem Handelnden, alt → neu, Verein/Riege; Vereins-Admin sieht keine Logins
   und hat keinen Vereinsfilter; Filter und CSV/Excel-Download funktionieren
+
+# Abhängigkeiten aktualisieren (2026-12-06)
+
+- [x] `poetry update --lock`: alle Pakete auf den neuesten Stand (u. a. Django 6.1.4, django-axes 9.1.0, gunicorn 27.0.1)
+- [x] Changelogs der Major-Updates geprüft (axes 9, gunicorn 27): keine Auswirkung auf unsere Einstellungen
+- [x] Trivy fand behebbare HIGH-CVEs in Debian-Paketen des Basis-Images (OpenSSL, zstd) → `apt-get upgrade` in der Runtime-Stage
+- [x] Verifikation: ruff, mypy, 87 Tests, `makemigrations --check`, pip-audit, Trivy (Image + Dockerfile) sauber
+
+## Review
+
+- Die Schwachstellen lagen im Basis-Image, nicht in den Python-Paketen (pip-audit war schon vorher sauber).
+  `apt-get upgrade` holt Debian-Sicherheitsupdates bei jedem Build, ohne auf ein neues `python:3.14-slim` zu warten.
