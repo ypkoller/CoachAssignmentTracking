@@ -41,9 +41,12 @@ ENV PATH="/app/.venv/bin:$PATH" \
     PYTHONUNBUFFERED=1 \
     WEB_CONCURRENCY=3
 
+# Debian security updates: the official base image is rebuilt only with some delay, so fixed
+# CVEs (e.g. OpenSSL) would otherwise stay in the image until the next base image release.
 # curl for the healthcheck (also used by Coolify). pip is not needed at runtime; removing it
 # also removes its vendored libraries, which vulnerability scanners report.
 RUN apt-get update \
+    && apt-get upgrade -y --no-install-recommends \
     && apt-get install -y --no-install-recommends curl \
     && rm -rf /var/lib/apt/lists/* \
     && pip uninstall -y --root-user-action=ignore pip
